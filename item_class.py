@@ -1,24 +1,29 @@
+from __future__ import annotations
 import pygame
+
+
 class Item:
     all_items = []
+    all_balls = []
     item_types = ["ball"]
 
 
 
 
-    def __init__(self, screen, pos, name, shape, color="red", radius=None):
+    def __init__(self, screen, pos, name, shape, color="red", radius=None,ay=0,ax=0):
         if shape in Item.item_types:
             if shape == "ball":
                 pygame.draw.circle(screen, color, pos, radius)
                 self.radius = radius
                 self.color = color
+                Item.all_balls.append(self)
 
         self.pos: pygame.math.Vector2 = pos
         self.name = name
         self.screen = screen
 
-        self.ax = 1
-        self.ay = 0
+        self.ax = ax
+        self.ay = ay
         self.vx = 0
         self.vy = 0
 
@@ -28,6 +33,12 @@ class Item:
     def update_pos():
         for item in Item.all_items:
             item.update_pos()
+    @staticmethod
+    def detect_colision():
+        for ball1 in Item.all_balls:
+            for ball2 in Item.all_balls:
+                if ball1 != ball2:
+                    ball1.circle_vs_circle(ball2)
 
 
 
@@ -61,9 +72,22 @@ class Ball(Item):
       COLLISION CODE :SOB:
     """
 
-    def circle_vs_circle(self,c2:Ball):
+    def circle_vs_circle(self,c2) -> None:
 
-        dx = (self.pos.x + self.radius) - (c2.pos.x - self.radius)
-        dy = self.pos.y - c2.pos.y
+        distance_between_centers = (self.pos.x - c2.pos.x)**2 + (self.pos.y - c2.pos.y)**2
+        r_combined = (self.radius + c2.radius)**2
+        if distance_between_centers <= r_combined:
+            self.ax = 0
+            self.ay = 0
+            c2.ax = 0
+            c2.ay = 0
+            self.vx = 0
+            self.vy = 0
+            c2.vx = 0
+            c2.vy = 0
+
+            
+
+
 
 
