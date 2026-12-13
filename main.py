@@ -1,7 +1,4 @@
-import pygame
 from item_class import *
-import json
-
 
 
 pygame.init()
@@ -9,8 +6,6 @@ running = True
 screen = pygame.display.set_mode((500,500))
 clock = pygame.time.Clock()
 delta_time = clock.tick(60) / 1000
-# pos_of_ball_one = pygame.Vector2(screen.height/screen., screen.width/2)
-
 
 
 ball_one = Ball(
@@ -20,7 +15,7 @@ ball_one = Ball(
                 color="red",
                 shape="ball",
                 radius=10,
-                ax=1
+                ax=6
                 )
 
 ball_two = Ball(
@@ -42,14 +37,12 @@ while running:
             running = False
 
 
-
     Item.update_pos()
-    Item.detect_colision()
-    # print(Item.all_items)
+    Item.detect_collision()
     pygame.display.update()
 
         
-    delta_time = clock.tick(60) / 1000
+    delta_time = clock.tick(1) / 1000
 
 
 pygame.quit()

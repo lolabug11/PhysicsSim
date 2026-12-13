@@ -1,6 +1,6 @@
 from __future__ import annotations
 import pygame
-
+import error_classes as errors
 
 class Item:
     all_items = []
@@ -13,11 +13,13 @@ class Item:
     def __init__(self, screen, pos, name, shape, color="red", radius=None,ay=0,ax=0):
         if shape in Item.item_types:
             if shape == "ball":
-                pygame.draw.circle(screen, color, pos, radius)
-                self.radius = radius
-                self.color = color
-                Item.all_balls.append(self)
-
+                if radius is not None:
+                    pygame.draw.circle(screen, color, pos, radius)
+                    self.radius = radius
+                    self.color = color
+                    Item.all_balls.append(self)
+                else:
+                    raise errors.NoneRadiusError()
         self.pos: pygame.math.Vector2 = pos
         self.name = name
         self.screen = screen
@@ -34,7 +36,7 @@ class Item:
         for item in Item.all_items:
             item.update_pos()
     @staticmethod
-    def detect_colision():
+    def detect_collision():
         for ball1 in Item.all_balls:
             for ball2 in Item.all_balls:
                 if ball1 != ball2:
