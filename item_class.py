@@ -73,21 +73,23 @@ class Ball(Item):
         is_x_turn = True
         while temp_vx + temp_vy != 0:
             if is_x_turn:
-                if temp_vx > 0:
-                    self.pos.x += 1
-                    temp_vx -= 1
-                else:
-                    self.pos.x -= 1
-                    temp_vx += 1
+                if temp_vx != 0:
+                    if temp_vx > 0:
+                        self.pos.x += 1
+                        temp_vx -= 1
+                    else:
+                        self.pos.x -= 1
+                        temp_vx += 1
                 is_x_turn = False
 
             else:
-                if temp_vy > 0:
-                    self.pos.y += 1
-                    temp_vy -= 1
-                else:
-                    self.pos.y -= 1
-                    temp_vy += 1
+                if temp_vy != 0:
+                    if temp_vy > 0:
+                        self.pos.y += 1
+                        temp_vy -= 1
+                    else:
+                        self.pos.y -= 1
+                        temp_vy += 1
                 is_x_turn = True
         Item.detect_collision()
         self.redraw()
