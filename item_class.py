@@ -36,13 +36,20 @@ class Item:
         for item in Item.all_items:
             item.update_pos()
     @staticmethod
-    def detect_collision():
-        for ball1 in Item.all_balls:
-            for ball2 in Item.all_balls:
-                if ball1 != ball2:
-                    ball1.circle_vs_circle(ball2)
-
-
+    def detect_collision(c1=None):
+        if c1 is None:
+            for ball1 in Item.all_balls:
+                for ball2 in Item.all_balls:
+                    if ball1 != ball2:
+                        ball1.circle_vs_circle(ball2)
+            return None
+        else:
+            for c2 in Item.all_balls:
+                if c1 != c2:
+                    collision = c1.circle_vs_circle(c2)
+                    if collision:
+                        return True
+            return False
 
 
 
@@ -56,13 +63,29 @@ class Ball(Item):
     def move(self, x, y):
         self.pos.x = x
         self.pos.y = y
+        self.redraw()
 
     def update_pos(self):
         self.vx += self.ax
-        self.vy -= self.ay
-        self.pos.x += self.vx
-        self.pos.y += self.vy
-        self.redraw()
+        self.vy += self.ay
+        temp_vx = self.vx
+        temp_vy = self.vy
+        is_x_turn = True
+        while temp_vx + temp_vy > 0:
+            if is_x_turn:
+                if temp_vx > 0:
+                    self.pos.x += 1
+                else:
+                    self.pos.y -= 1
+                is_x_turn = False
+
+            else:
+                if temp_vy > 0:
+                    self.pos.y += 1
+                else:
+                    self.pos.y -= 1
+                is_x_turn = True
+        Item.detect_collision()
 
     def __str__(self):
         return f"x: {self.pos.x}, y: {self.pos.y}, ax: {self.ax}, ay: {self.ay}, vx: {self.vx}, vy: {self.vy}"
@@ -70,25 +93,70 @@ class Ball(Item):
     def __repr__(self) -> str:
         return self.__str__()
 
+
+
+
     """
       COLLISION CODE :SOB:
     """
 
-    def circle_vs_circle(self,c2) -> None:
+    def circle_vs_circle(self,c2) -> bool:
 
         distance_between_centers = (self.pos.x - c2.pos.x)**2 + (self.pos.y - c2.pos.y)**2
         r_combined = (self.radius + c2.radius)**2
         if distance_between_centers <= r_combined:
-            self.ax = 0
-            self.ay = 0
-            c2.ax = 0
-            c2.ay = 0
+
+
+
+            """
+            Determain if self is on the left or right side of c2 
+            then det
+            """
+            is_same_x = self.pos.x == c2.pos.x
+            is_same_y = self.pos.y == c2.pos.y
+            if not is_same_x:
+                is_left = self.pos.x < c2.pos.x
+                if is_left:
+                    radius_combined = self.radius + c2.radius
+                    distance_between_center_x =  c2.pos.x - self.pos.x
+                    while radius_combined >= distance_between_center_x:
+                        self.pos.x -= 1
+                        distance_between_center_x = c2.pos.x - self.pos.x
+                else:
+                    radius_combined = self.radius + c2.radius
+                    distance_between_center_x =  self.pos.x - c2.pos.x
+                    while radius_combined >= distance_between_center_x:
+                        self.pos.x += 1
+                        distance_between_center_x = self.pos.x - c2.pos.x
+            if not is_same_y:
+                is_above = self.pos.y > c2.pos.y
+                if is_above:
+                    radius_combined = self.radius + c2.radius
+                    distance_between_center_y = self.pos.y - c2.pos.y
+                    while radius_combined >= distance_between_center_y:
+                        self.pos.y += 1
+                        distance_between_center_y = self.pos.y - c2.pos.y
+                else:
+                    radius_combined = self.radius + c2.radius
+                    distance_between_center_y = c2.pos.y - self.pos.y
+                    while radius_combined >= distance_between_center_y:
+                        self.pos.y -= 1
+                        distance_between_center_y = c2.pos.y - self.pos.y
+
+
             self.vx = 0
             self.vy = 0
+            self.ax = 0
+            self.ay = 0
+
+            c2.ax = 0
+            c2.ay = 0
             c2.vx = 0
             c2.vy = 0
 
-            
+            return True
+        else:
+            return False
 
 
 

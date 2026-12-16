@@ -15,7 +15,7 @@ ball_one = Ball(
                 color="red",
                 shape="ball",
                 radius=10,
-                ax=6
+                ax=-1
                 )
 
 ball_two = Ball(
@@ -42,7 +42,7 @@ while running:
     pygame.display.update()
 
         
-    delta_time = clock.tick(1) / 1000
+    delta_time = clock.tick(60) / 1000
 
 
 pygame.quit()
