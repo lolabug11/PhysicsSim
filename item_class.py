@@ -25,7 +25,7 @@ class Item:
         self.screen = screen
 
         self.ax = ax
-        self.ay = ay
+        self.ay = -ay
         self.vx = 0
         self.vy = 0
 
