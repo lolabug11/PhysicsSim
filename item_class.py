@@ -32,7 +32,7 @@ class Item:
         Item.all_items.append(self)
 
     @staticmethod
-    def update_pos():
+    def update_pos_alL_items():
         for item in Item.all_items:
             item.update_pos()
     @staticmethod
@@ -71,21 +71,26 @@ class Ball(Item):
         temp_vx = self.vx
         temp_vy = self.vy
         is_x_turn = True
-        while temp_vx + temp_vy > 0:
+        while temp_vx + temp_vy != 0:
             if is_x_turn:
                 if temp_vx > 0:
                     self.pos.x += 1
+                    temp_vx -= 1
                 else:
-                    self.pos.y -= 1
+                    self.pos.x -= 1
+                    temp_vx += 1
                 is_x_turn = False
 
             else:
                 if temp_vy > 0:
                     self.pos.y += 1
+                    temp_vy -= 1
                 else:
                     self.pos.y -= 1
+                    temp_vy += 1
                 is_x_turn = True
         Item.detect_collision()
+        self.redraw()
 
     def __str__(self):
         return f"x: {self.pos.x}, y: {self.pos.y}, ax: {self.ax}, ay: {self.ay}, vx: {self.vx}, vy: {self.vy}"
@@ -109,37 +114,55 @@ class Ball(Item):
 
 
             """
-            Determain if self is on the left or right side of c2 
+            Determine if self is on the left or right side of c2 
             then det
             """
             is_same_x = self.pos.x == c2.pos.x
             is_same_y = self.pos.y == c2.pos.y
             if not is_same_x:
                 is_left = self.pos.x < c2.pos.x
+
                 if is_left:
+
                     radius_combined = self.radius + c2.radius
                     distance_between_center_x =  c2.pos.x - self.pos.x
+
                     while radius_combined >= distance_between_center_x:
+
                         self.pos.x -= 1
                         distance_between_center_x = c2.pos.x - self.pos.x
+
                 else:
+
                     radius_combined = self.radius + c2.radius
                     distance_between_center_x =  self.pos.x - c2.pos.x
+
                     while radius_combined >= distance_between_center_x:
+
                         self.pos.x += 1
                         distance_between_center_x = self.pos.x - c2.pos.x
+
             if not is_same_y:
+
                 is_above = self.pos.y > c2.pos.y
+
                 if is_above:
+
                     radius_combined = self.radius + c2.radius
                     distance_between_center_y = self.pos.y - c2.pos.y
+
                     while radius_combined >= distance_between_center_y:
+
                         self.pos.y += 1
                         distance_between_center_y = self.pos.y - c2.pos.y
+
                 else:
+
                     radius_combined = self.radius + c2.radius
                     distance_between_center_y = c2.pos.y - self.pos.y
+
                     while radius_combined >= distance_between_center_y:
+
                         self.pos.y -= 1
                         distance_between_center_y = c2.pos.y - self.pos.y
 

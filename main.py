@@ -10,12 +10,13 @@ delta_time = clock.tick(60) / 1000
 
 ball_one = Ball(
                 screen,
-                pygame.Vector2(5,screen.get_height()/2),
+                pygame.Vector2(500,screen.get_height()/2),
                 name="ball_one",
                 color="red",
                 shape="ball",
                 radius=10,
-                ax=-1
+                ax= -5,
+                ay= 0
                 )
 
 ball_two = Ball(
@@ -37,12 +38,12 @@ while running:
             running = False
 
 
-    Item.update_pos()
+    Item.update_pos_alL_items()
     Item.detect_collision()
     pygame.display.update()
 
         
-    delta_time = clock.tick(60) / 1000
+    delta_time = clock.tick(1) / 1000
 
 
 pygame.quit()
