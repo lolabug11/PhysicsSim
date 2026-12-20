@@ -11,6 +11,7 @@ class Item:
 
 
     def __init__(self, screen, pos, name, shape, color="red", radius=None,ay=0,ax=0):
+        self.pos: pygame.math.Vector2 = pos
         if shape in Item.item_types:
             if shape == "ball":
                 if radius is not None:
@@ -18,9 +19,10 @@ class Item:
                     self.radius = radius
                     self.color = color
                     Item.all_balls.append(self)
+                    self.boundary = [self.pos.y + self.radius, self.pos.y - self.radius, self.pos.x - self.radius, self.pos.x + self.radius]
                 else:
                     raise errors.NoneRadiusError()
-        self.pos: pygame.math.Vector2 = pos
+
         self.name = name
         self.screen = screen
 
@@ -60,6 +62,7 @@ class Ball(Item):
     def redraw(self):
         pygame.draw.circle(self.screen,self.color,self.pos,self.radius)
 
+
     def move(self, x, y):
         self.pos.x = x
         self.pos.y = y
@@ -91,7 +94,8 @@ class Ball(Item):
                         self.pos.y -= 1
                         temp_vy += 1
                 is_x_turn = True
-        Item.detect_collision()
+            Item.detect_collision()
+        self.boundary = [self.pos.y + self.radius, self.pos.y - self.radius, self.pos.x - self.radius, self.pos.x + self.radius]
         self.redraw()
 
     def __str__(self):
@@ -121,9 +125,42 @@ class Ball(Item):
             """
             is_same_x = self.pos.x == c2.pos.x
             is_same_y = self.pos.y == c2.pos.y
+            is_left = self.pos.x < c2.pos.x
+            is_above = self.pos.y > c2.pos.y
+            is_aligned = is_same_x and is_same_y
+            is_diagonal = self.ax != 0 and self.ay !=0
+            if not is_aligned and is_diagonal:
+                x_turn = True
+                while distance_between_centers < self.radius + c2.radius:
+                    if is_left and is_above:
+                        if x_turn:
+                            self.pos.x -= 1
+                            x_turn = False
+                        else:
+                            self.pos.y += 1
+                            x_turn = True
+                    elif not is_left and is_above:
+                        if x_turn:
+                            self.pos.x += 1
+                            x_turn = False
+                        else:
+                            self.pos.y += 1
+                            x_turn = True
+                    elif is_left and not is_above:
+                        if x_turn:
+                            self.pos.x -= 1
+                            x_turn = False
+                        else:
+                            self.pos.y -= 1
+                            x_turn = True
+                    elif not is_left and not is_above:
+                        if x_turn:
+                            self.pos.x += 1
+                            x_turn = False
+                        else:
+                            self.pos.y -= 1
+                            x_turn = True
             if not is_same_x:
-                is_left = self.pos.x < c2.pos.x
-
                 if is_left:
 
                     radius_combined = self.radius + c2.radius
@@ -146,7 +183,7 @@ class Ball(Item):
 
             if not is_same_y:
 
-                is_above = self.pos.y > c2.pos.y
+
 
                 if is_above:
 
