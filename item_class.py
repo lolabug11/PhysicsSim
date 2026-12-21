@@ -129,81 +129,81 @@ class Ball(Item):
             is_above = self.pos.y > c2.pos.y
             is_aligned = is_same_x and is_same_y
             is_diagonal = self.ax != 0 and self.ay !=0
-            if not is_aligned and is_diagonal:
-                x_turn = True
-                while distance_between_centers < self.radius + c2.radius:
-                    if is_left and is_above:
-                        if x_turn:
-                            self.pos.x -= 1
-                            x_turn = False
-                        else:
-                            self.pos.y += 1
-                            x_turn = True
-                    elif not is_left and is_above:
-                        if x_turn:
-                            self.pos.x += 1
-                            x_turn = False
-                        else:
-                            self.pos.y += 1
-                            x_turn = True
-                    elif is_left and not is_above:
-                        if x_turn:
-                            self.pos.x -= 1
-                            x_turn = False
-                        else:
-                            self.pos.y -= 1
-                            x_turn = True
-                    elif not is_left and not is_above:
-                        if x_turn:
-                            self.pos.x += 1
-                            x_turn = False
-                        else:
-                            self.pos.y -= 1
-                            x_turn = True
-            if not is_same_x:
-                if is_left:
-
-                    radius_combined = self.radius + c2.radius
-                    distance_between_center_x =  c2.pos.x - self.pos.x
-
-                    while radius_combined >= distance_between_center_x:
-
+            # if not is_aligned and is_diagonal:
+            x_turn = True
+            while distance_between_centers//2 > (self.radius + c2.radius):
+                if is_left and is_above:
+                    if x_turn:
                         self.pos.x -= 1
-                        distance_between_center_x = c2.pos.x - self.pos.x
-
-                else:
-
-                    radius_combined = self.radius + c2.radius
-                    distance_between_center_x =  self.pos.x - c2.pos.x
-
-                    while radius_combined >= distance_between_center_x:
-
-                        self.pos.x += 1
-                        distance_between_center_x = self.pos.x - c2.pos.x
-
-            if not is_same_y:
-
-
-
-                if is_above:
-
-                    radius_combined = self.radius + c2.radius
-                    distance_between_center_y = self.pos.y - c2.pos.y
-
-                    while radius_combined >= distance_between_center_y:
-
+                        x_turn = False
+                    else:
                         self.pos.y += 1
-                        distance_between_center_y = self.pos.y - c2.pos.y
-
-                else:
-
-                    radius_combined = self.radius + c2.radius
-                    distance_between_center_y = c2.pos.y - self.pos.y
-
-                    while radius_combined >= distance_between_center_y:
-
+                        x_turn = True
+                elif not is_left and is_above:
+                    if x_turn:
+                        self.pos.x += 1
+                        x_turn = False
+                    else:
+                        self.pos.y += 1
+                        x_turn = True
+                elif is_left and not is_above:
+                    if x_turn:
+                        self.pos.x -= 1
+                        x_turn = False
+                    else:
                         self.pos.y -= 1
-                        distance_between_center_y = c2.pos.y - self.pos.y
+                        x_turn = True
+                elif not is_left and not is_above:
+                    if x_turn:
+                        self.pos.x += 1
+                        x_turn = False
+                    else:
+                        self.pos.y -= 1
+                        x_turn = True
+                distance_between_centers = (self.pos.x - c2.pos.x)**2 + (self.pos.y - c2.pos.y)**2
+            # if not is_same_x:
+            #     if is_left:
+            #
+            #         radius_combined = self.radius + c2.radius
+            #         distance_between_center_x =  c2.pos.x - self.pos.x
+            #
+            #         while radius_combined >= distance_between_center_x:
+            #
+            #             self.pos.x -= 1
+            #             distance_between_center_x = c2.pos.x - self.pos.x
+            #
+            #     else:
+            #
+            #         radius_combined = self.radius + c2.radius
+            #         distance_between_center_x =  self.pos.x - c2.pos.x
+            #
+            #         while radius_combined >= distance_between_center_x:
+            #
+            #             self.pos.x += 1
+            #             distance_between_center_x = self.pos.x - c2.pos.x
+            #
+            # if not is_same_y:
+            #
+            #
+            #     if is_above:
+            #
+            #         radius_combined = self.radius + c2.radius
+            #         distance_between_center_y = self.pos.y - c2.pos.y
+            #
+            #         while radius_combined >= distance_between_center_y:
+            #
+            #             self.pos.y += 1
+            #             distance_between_center_y = self.pos.y - c2.pos.y
+            #
+            #     else:
+            #
+            #         radius_combined = self.radius + c2.radius
+            #         distance_between_center_y = c2.pos.y - self.pos.y
+            #
+            #         while radius_combined >= distance_between_center_y:
+            #
+            #             self.pos.y -= 1
+            #             distance_between_center_y = c2.pos.y - self.pos.y
 
 
             self.vx = 0

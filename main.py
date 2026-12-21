@@ -10,13 +10,13 @@ delta_time = clock.tick(60) / 1000
 
 ball_one = Ball(
                 screen,
-                pygame.Vector2(screen.get_width(),screen.get_height()),
+                pygame.Vector2(0,screen.get_height()/2),
                 name="ball_one",
                 color="red",
                 shape="ball",
                 radius=10,
-                ax= -1,
-                ay= 1
+                ax= 1,
+                ay=0
                 )
 
 ball_two = Ball(
