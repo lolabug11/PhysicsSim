@@ -3,24 +3,24 @@ from item_class import *
 
 pygame.init()
 running = True
-screen = pygame.display.set_mode((500,500))
+screen = pygame.display.set_mode((1000,500))
 clock = pygame.time.Clock()
 delta_time = clock.tick(60) / 1000
 
 
 ball_one = Ball(
                 screen,
-                pygame.Vector2(5,screen.get_height()/2),
+                pygame.Vector2(screen.get_width()/2,0),
                 name="ball_one",
                 color="red",
                 shape="ball",
                 radius=10,
-                ax=6
+                ay=-1
                 )
 
 ball_two = Ball(
                 screen,
-                pygame.Vector2(250,screen.get_height()/2),
+                pygame.Vector2(screen.get_width()/2,screen.get_height() - 10),
                 name="ball_two",
                 color="green",
                 shape="ball",
@@ -37,12 +37,12 @@ while running:
             running = False
 
 
-    Item.update_pos()
-    Item.detect_collision()
+    Item.update_pos_all_items()
+    Item.detect_collision_all_items()
     pygame.display.update()
 
         
-    delta_time = clock.tick(1) / 1000
+    delta_time = clock.tick(10) / 1000
 
-
+print(ball_two.pos)
 pygame.quit()
