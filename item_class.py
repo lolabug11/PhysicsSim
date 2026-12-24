@@ -44,7 +44,6 @@ class Item:
                     collision = ball1.detect_collision_circle_v_circle(ball2)
                     if collision:
                         ball1.full_stop_collide(ball2)
-                        print("Full stop ran")
 
     @staticmethod
     def detect_collision_one_for_all_ball(c1) -> bool:
@@ -64,6 +63,7 @@ class Ball(Item):
     def redraw(self):
         pygame.draw.circle(self.screen,self.color,self.pos,self.radius)
 
+
     def move(self, x, y):
         self.pos.x = x
         self.pos.y = y
@@ -76,20 +76,19 @@ class Ball(Item):
                 self.pos.x -= 1
             else:
                 self.pos.x += 1
-            print(self.pos.x)
             if Item.detect_collision_one_for_all_ball(self):
-                print("for loop broke")
                 break
             self.redraw()
+            # Item.detect_collision_one_for_all_ball(self)
         for y in range(abs(self.vy)):
             if self.vy < 0:
                 self.pos.y -= 1
             else:
                 self.pos.y += 1
             if Item.detect_collision_one_for_all_ball(self):
-                print("for loop broke")
                 break
             self.redraw()
+            # Item.detect_collision_one_for_all_ball(self)
         self.redraw()
 
     def __str__(self):
@@ -108,7 +107,6 @@ class Ball(Item):
         distance_between_centers = (self.pos.x - c2.pos.x)**2 + (self.pos.y - c2.pos.y)**2
         r_combined = (self.radius + c2.radius)**2
         if distance_between_centers <= r_combined:
-            print(self.vx,self.pos.x)
             return True
         else:
             return False
@@ -120,7 +118,7 @@ class Ball(Item):
         is_right = self.pos.x > c2.pos.x
         same_x  = self.pos.x == c2.pos.x
         same_y = self.pos.y == c2.pos.y
-        PIXELS_TO_MOVE = 1
+        PIXELS_TO_MOVE = 3
         if same_x and same_y:
             if is_right:
                 self.pos.x += PIXELS_TO_MOVE
@@ -145,6 +143,7 @@ class Ball(Item):
         self.ay = 0
         self.vx = 0
         self.vy = 0
+
         c2.ax = 0
         c2.ay = 0
         c2.vx = 0

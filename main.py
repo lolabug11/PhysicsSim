@@ -1,5 +1,5 @@
 from item_class import *
-
+import pygame
 
 pygame.init()
 running = True
@@ -10,17 +10,18 @@ delta_time = clock.tick(60) / 1000
 
 ball_one = Ball(
                 screen,
-                pygame.Vector2(screen.get_width()/2,0),
+                pygame.Vector2(0,0),
                 name="ball_one",
                 color="red",
                 shape="ball",
                 radius=10,
+                ax= 1,
                 ay=-1
                 )
 
 ball_two = Ball(
                 screen,
-                pygame.Vector2(screen.get_width()/2,screen.get_height() - 10),
+                pygame.Vector2(500,500),
                 name="ball_two",
                 color="green",
                 shape="ball",
@@ -38,11 +39,11 @@ while running:
 
 
     Item.update_pos_all_items()
-    Item.detect_collision_all_items()
+    # Item.detect_collision_all_items()
     pygame.display.update()
 
         
-    delta_time = clock.tick(10) / 1000
+    delta_time = clock.tick(60) / 1000
 
 print(ball_two.pos)
 pygame.quit()
