@@ -90,8 +90,6 @@ class Ball(Item):
                 print("for loop broke")
                 break
             self.redraw()
-        self.pos.x += self.vx
-        self.pos.y += self.vy
         self.redraw()
 
     def __str__(self):
